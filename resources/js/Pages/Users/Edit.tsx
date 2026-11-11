@@ -8,9 +8,9 @@ import PhoneInput from '@/Components/Form/PhoneInput';
 import SelectInput from '@/Components/Form/SelectInput';
 import TextInput from '@/Components/Form/TextInput';
 import ToggleInput from '@/Components/Form/ToggleInput';
-import ImageUpload from '@/Components/ImageUpload';
 import useT from '@/hooks/useT';
 import { useToast } from '@/Components/Toast/ToastProvider';
+import { FileUpload,AvatarUpload } from '@/Components/Form/Upload';
 
 interface User {
     id: number;
@@ -91,13 +91,23 @@ export default function UsersEdit({ user, roles }: Props) {
                 className="max-w-full rounded-xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900/50"
             >
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                    <ImageUpload
-                        cols={2}
+
+                    {/* <AvatarUpload value={data.avatar} onChange={(f) => setData('avatar', f)} currentUrl={user.avatar_url} /> */}
+                    {/* <FileUpload
+                        className="sm:col-span-2"
                         label={t('Profile photo')}
-                        value={data.avatar}
-                        onChange={(f) => setData('avatar', f)}
-                        currentUrl={user?.avatar_url}
+                        accept="image/png,image/jpeg,image/webp"
+                        maxSizeMB={2}
+                        value={data.avatar ? [data.avatar] : []}
+                        onChange={(files) => setData('avatar', files[0] ?? null)}
                         error={errors.avatar}
+                        currentUrl={user.avatar_url}
+                        disabled={processing}
+                    /> */}
+                    <AvatarUpload 
+                        value={data.avatar} 
+                        onChange={(f) => setData('avatar', f)} 
+                        currentUrl={user.avatar_url} 
                     />
                     <TextInput
                         label={t('Name (English)')}

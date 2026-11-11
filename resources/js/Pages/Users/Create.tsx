@@ -1,4 +1,5 @@
 import type { SubmitEvent } from 'react';
+import { useState } from 'react';
 import { Link, useForm } from '@inertiajs/react';
 import { Save,Mail,Phone } from 'lucide-react';
 import AppLayout from '@/Layouts/AppLayout';
@@ -9,10 +10,10 @@ import SelectInput from '@/Components/Form/SelectInput';
 import TextInput from '@/Components/Form/TextInput';
 import ToggleInput from '@/Components/Form/ToggleInput';
 import PhoneInput from '@/Components/Form/PhoneInput';
-import ImageUpload from '@/Components/ImageUpload';
 import MultiSelectInput, { type MultiSelectOption } from '@/Components/Form/MultiSelectInput';
 import useT from '@/hooks/useT';
 import { useToast } from '@/Components/Toast/ToastProvider';
+import { FileUpload,AvatarUpload } from '@/Components/Form/Upload';
 
 interface Props {
     /** Role options sent by UserController@create */
@@ -22,6 +23,7 @@ interface Props {
 export default function UsersCreate({ roles }: Props) {
     const { t } = useT();
     const toast = useToast();
+    const [files, setFiles] = useState<File[]>([]);
 
     const { data, setData, post, processing, errors, reset,transform } = useForm({
         name: '',
@@ -36,6 +38,7 @@ export default function UsersCreate({ roles }: Props) {
         password_confirmation: '',
         is_active: true,
         avatar: null as File | null,
+        photos: [] as File[],
     });
 
     transform((formData) => ({
@@ -71,12 +74,36 @@ export default function UsersCreate({ roles }: Props) {
                 className="max-w-full rounded-xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900/50"
             >
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                    <ImageUpload
+
+                    {/* <FileUpload
+                        className="sm:col-span-2"
                         label={t('Profile photo')}
-                        value={data.avatar}
-                        onChange={(f) => setData('avatar', f)}
+                        accept="image/png,image/jpeg,image/webp"
+                        maxSizeMB={2}
+                        value={data.avatar ? [data.avatar] : []}
+                        onChange={(files) => setData('avatar', files[0] ?? null)}
                         error={errors.avatar}
+                        disabled={processing}
+                    /> */}
+
+                    {/* <FileUpload
+                        className="sm:col-span-2"
+                        label={t('Profile photos')}
+                        accept="image/png,image/jpeg,image/webp"
+                        maxSizeMB={2}
+                        maxFiles={5}
+                        multiple
+                        value={data.photos}
+                        onChange={(files) => setData('photos', files)}
+                        error={errors.photos ?? errors['photos.0']}
+                        disabled={processing}
+                    /> */}
+
+                    <AvatarUpload 
+                        value={data.avatar} 
+                        onChange={(f) => setData('avatar', f)}
                     />
+                    
                     <TextInput
                         label={t('Name (English)')}
                         value={data.name_en}
